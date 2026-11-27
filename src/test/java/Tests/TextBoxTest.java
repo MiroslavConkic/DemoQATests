@@ -14,11 +14,6 @@ import java.time.Duration;
 
 public class TextBoxTest extends BaseTest {
 
-    public String fullName = "Miroslav Conkic";
-    public String email = "test@test.com";
-    public String currentAddress = "Suboticka 15";
-    public String permanentAddress = "Sencanski put 14";
-
     @BeforeMethod
     public void pageSetUp() throws InterruptedException {
          driver = new ChromeDriver();
@@ -36,6 +31,11 @@ public class TextBoxTest extends BaseTest {
 
     @Test(priority=1)
     public void testBoxTest(){
+        String fullName = excelReader.getStringData("TextBox", 1,0);
+        String email = excelReader.getStringData("TextBox", 1,1);
+        String currentAddress = excelReader.getStringData("TextBox", 1,2);
+        String permanentAddress = excelReader.getStringData("TextBox", 1,3);
+
         textBoxPage.inputFullName(fullName);
         textBoxPage.inputEmail(email);
         textBoxPage.inputCurrentAddress(currentAddress);

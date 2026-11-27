@@ -14,10 +14,6 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 
 public class LoginTest extends BaseTest {
-    String validUsername = "mire";
-    String validPassword = "Mire20001#";
-    String invalidCredential = "2424fff2##@3251";
-
     @BeforeMethod
     public void pageSetUp() throws InterruptedException {
         driver = new ChromeDriver();
@@ -37,6 +33,11 @@ public class LoginTest extends BaseTest {
 
     @Test(priority=1)
     public void userCanLogIn(){
+
+        String validUsername = excelReader.getStringData("LogIn", 1,0);
+        String validPassword = excelReader.getStringData("LogIn", 1,1);
+        String invalidCredential = excelReader.getStringData("LogIn", 1, 2);
+
         loginPage.inputUsername(validUsername);
         loginPage.inputPassword(validPassword);
         loginPage.clickOnLoginButton();

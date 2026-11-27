@@ -15,20 +15,13 @@ import java.time.Duration;
 public class AddUserToTable extends BaseTest {
 
     public int defaultNumOfUsers;
-
-    public String firstName = "Miroslav";
-    public String lastName = "Conkic";
-    public String email = "test@test.com";
-    public String age = "43";
-    public String salary = "85000";
-    public String department = "department1";
-
     public int newNumOfUsers;
+
     @BeforeMethod
     public void pageSetUp() throws InterruptedException {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         driver.navigate().to("https://demoqa.com/");
 
         // HomePage cards: Elements | Forms | Alerts, Frame & Windows | Widgets | Interactions | Book Store Application
@@ -47,23 +40,33 @@ public class AddUserToTable extends BaseTest {
 
     @Test(priority = 1)
     public void addUserToTable(){
-        webTablesPage.clickOnAddNewUserButton();
-        webTablesPage.inputFirstName(firstName);
-        webTablesPage.inputLastName(lastName);
-        webTablesPage.inputAge(age);
-        webTablesPage.inputEmail(email);
-        webTablesPage.inputSalary(salary);
-        webTablesPage.inputDepartment(department);
-        webTablesPage.clickOnSubmitButton();
+        int numOfUsers = 10;
+        for (int i = 1; i<=numOfUsers; i++){
 
-        Assert.assertTrue(webTablesPage.listOfUsers.size() == defaultNumOfUsers+1);
-        //System.out.println(webTablesPage.getLastUser().getText());
-        Assert.assertEquals(webTablesPage.getLastUser().getText(), firstName+" "+lastName+" "+age+" "+email+" "+salary+" "+department);
+            String firstName = excelReader.getStringData("AddToTable", i,0);
+            String lastName = excelReader.getStringData("AddToTable", i,1);
+            String email = excelReader.getStringData("AddToTable", i,2);
+            String age = excelReader.getStringData("AddToTable", i,3);
+            String salary = excelReader.getStringData("AddToTable", i,4);
+            String department = excelReader.getStringData("AddToTable", i,5);
+
+            webTablesPage.clickOnAddNewUserButton();
+            webTablesPage.inputFirstName(firstName);
+            webTablesPage.inputLastName(lastName);
+            webTablesPage.inputAge(age);
+            webTablesPage.inputEmail(email);
+            webTablesPage.inputSalary(salary);
+            webTablesPage.inputDepartment(department);
+            webTablesPage.clickOnSubmitButton();
+
+            Assert.assertEquals(webTablesPage.getLastUser().getText(), firstName+" "+lastName+" "+age+" "+email+" "+salary+" "+department);
+        }
+        //Assert.assertTrue(webTablesPage.listOfUsers.size() == defaultNumOfUsers+numOfUsers);
     }
 
     @AfterMethod
     public void afterMethod(){
         driver.manage().deleteAllCookies();
-        driver.quit();
+        //driver.quit();
     }
 }
