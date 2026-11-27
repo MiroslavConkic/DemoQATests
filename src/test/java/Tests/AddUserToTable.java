@@ -15,7 +15,6 @@ import java.time.Duration;
 public class AddUserToTable extends BaseTest {
 
     public int defaultNumOfUsers;
-    public int newNumOfUsers;
 
     @BeforeMethod
     public void pageSetUp() throws InterruptedException {
@@ -40,6 +39,9 @@ public class AddUserToTable extends BaseTest {
 
     @Test(priority = 1)
     public void addUserToTable(){
+        // Choose maximum number of users per page (pagination)
+        webTablesPage.clickOnPaginationDropdown(4);
+
         int numOfUsers = 10;
         for (int i = 1; i<=numOfUsers; i++){
 
@@ -61,7 +63,8 @@ public class AddUserToTable extends BaseTest {
 
             Assert.assertEquals(webTablesPage.getLastUser().getText(), firstName+" "+lastName+" "+age+" "+email+" "+salary+" "+department);
         }
-        //Assert.assertTrue(webTablesPage.listOfUsers.size() == defaultNumOfUsers+numOfUsers);
+
+        Assert.assertTrue(webTablesPage.listOfUsers.size() == defaultNumOfUsers+numOfUsers);
     }
 
     @AfterMethod

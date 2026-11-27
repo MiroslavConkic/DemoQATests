@@ -41,6 +41,9 @@ public class WebTablesPage extends BaseTest {
     @FindBy(css="#userForm button")
     public WebElement submitButton;
 
+    @FindBy(css=".pagination .form-control option")
+    public List<WebElement> paginationDropdown;
+
 
     // Actions ------------------------------------------------------------
     public WebElement getLastUser(){
@@ -75,6 +78,10 @@ public class WebTablesPage extends BaseTest {
     }
     public void clickOnSubmitButton(){
         submitButton.click();
+    }
+
+    public void clickOnPaginationDropdown(int x){
+        paginationDropdown.get(x).click();
     }
 
 }
