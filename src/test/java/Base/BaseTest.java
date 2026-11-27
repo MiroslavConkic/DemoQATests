@@ -25,7 +25,7 @@ public class BaseTest{
     @BeforeClass
     public void setUp() throws IOException {
         //WebDriverManager.chromedriver().setup();
-        excelReader = new ExcelReader("/home/mire/Desktop/userData.xlsx");
+        excelReader = new ExcelReader("userData.xlsx");
     }
 
     @AfterClass
