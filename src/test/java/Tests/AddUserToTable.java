@@ -43,7 +43,7 @@ public class AddUserToTable extends BaseTest {
         webTablesPage.clickOnPaginationDropdown(4);
 
         int numOfUsers = 10;
-        for (int i = 1; i<=numOfUsers; i++){
+        for (int i = 1; i<= excelReader.getLastRow("AddToTable"); i++){
 
             String firstName = excelReader.getStringData("AddToTable", i,0);
             String lastName = excelReader.getStringData("AddToTable", i,1);

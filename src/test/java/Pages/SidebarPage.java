@@ -16,6 +16,9 @@ public class SidebarPage extends BaseTest {
     @FindBy(className = "text")
     public List<WebElement> sidebarButtons;
 
+    @FindBy(className = "mr-2")
+    public List<WebElement> listOfBooks;
+
     // Actions ---------------------------------------------
 
     public void clickOnButton(String buttonName) throws InterruptedException {
@@ -23,6 +26,14 @@ public class SidebarPage extends BaseTest {
             if(sidebarButtons.get(i).getText().equals(buttonName)){
                 scrollToElement(sidebarButtons.get(i));
                 sidebarButtons.get(i).click();
+            }
+        }
+    }
+
+    public void clickOnBookTitle(String book){
+        for(int i=0; i< listOfBooks.size(); i++){
+            if(listOfBooks.get(i).getText().equals(book)){
+                listOfBooks.get(i).click();
             }
         }
     }
